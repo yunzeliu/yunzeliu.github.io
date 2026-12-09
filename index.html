@@ -118,6 +118,12 @@
         }
         .recent-work-card.physis { --accent: #2e728c; }
         .recent-work-card.robota { --accent: #237a53; }
+        .recent-work-card.robota-rsi {
+            --accent: #237a53;
+            grid-column: 1 / -1;
+            border-left: 3px solid var(--accent);
+        }
+        .recent-work-card.robota-rsi .recent-work-body { padding: 14px 16px; }
         .recent-work-visual {
             display: block;
             height: 100px;
@@ -272,6 +278,11 @@
         @media (max-width: 620px) {
             .recent-work-grid { grid-template-columns: 1fr; }
             .recent-work-visual { height: 120px; }
+            .robota-rsi .recent-work-links {
+                grid-column: 1 / -1;
+                justify-content: flex-start;
+                margin-top: 8px;
+            }
             .news-list li { padding-left: 0; }
             .news-date {
                 position: static;
@@ -376,6 +387,7 @@
                     <strong>Physical RSI:</strong>
                     building systems that turn interaction, experience, and feedback into better representations,
                     context, data, and learning strategies, including
+                    <a href="https://robota-ai.github.io/robota-rsi/">Robota-RSI</a> and
                     <a href="https://physis-intelligence.github.io/physis-lang-web/">Physis-Lang</a>.
                 </li>
             </ul>
@@ -399,6 +411,26 @@
 
         <h2 class="section-header">Recent Work</h2>
         <div class="recent-work-grid">
+            <article class="recent-work-card robota-rsi">
+                <div class="recent-work-body">
+                    <span class="recent-work-label">NVIDIA Research · Physical RSI</span>
+                    <a class="recent-work-title" href="https://robota-ai.github.io/robota-rsi/">Robota-RSI</a>
+                    <p class="recent-work-desc">
+                        Uses execution feedback to iteratively improve the instructions and tools robot-use agents rely on,
+                        while keeping model weights fixed.
+                    </p>
+                    <div class="recent-work-highlight">
+                        <strong>9.1% → 49.4%</strong><span>RoboDojo success</span>
+                    </div>
+                    <div class="recent-work-links">
+                        <a href="https://robota-ai.github.io/robota-rsi/tools.html#terminal">Try the demo</a>
+                        <a href="https://robota-ai.github.io/robota-rsi/">Project</a>
+                        <a href="https://robota-ai.github.io/robota-rsi/blog.html">Blog</a>
+                        <a href="https://arxiv.org/abs/2612.13193">Paper</a>
+                    </div>
+                </div>
+            </article>
+
             <article class="recent-work-card robota">
                 <a class="recent-work-visual" href="https://robota-ai.github.io/robota-embed/">
                     <img src="images/robota-embed.jpg" alt="Robota-Embed for Physical Agents" loading="lazy">
@@ -444,6 +476,7 @@
         <h2 class="section-header">News</h2>
         <div class="news-container">
             <ul class="news-list">
+                <li><span class="news-date">Dec 2026</span> Released <strong><a href="https://robota-ai.github.io/robota-rsi/">Robota-RSI</a></strong>, a framework for recursive self-improvement of robot-use agent harnesses developed at NVIDIA Research.</li>
                 <li><span class="news-date">Oct 2026</span> Released <strong><a href="https://robota-ai.github.io/robota-embed/">Robota-Embed</a></strong>, the first unified VLA embedding model for robot in-context learning and evolution.</li>
                 <li><span class="news-date">Sep 2026</span> <strong><a href="https://physis-intelligence.github.io/physis-lang-web/">Physis-Lang</a></strong> ranked #1 and #2 on the public Physics-IQ Verified leaderboard with Cosmos3-Super and Cosmos3-Nano.</li>
                 <li><span class="news-date">Sep 2026</span> MAGIC-Video accepted to <strong>&nbsp;NeurIPS 2026</strong>.</li>
