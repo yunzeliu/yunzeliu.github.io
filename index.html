@@ -101,10 +101,13 @@
         .recent-work-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            gap: 16px;
         }
         .recent-work-card {
-            --accent: #2f6b62;
+            --accent: #237a53;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
             overflow: hidden;
             border: 1px solid #e4e9e8;
             border-radius: 10px;
@@ -116,17 +119,10 @@
             transform: translateY(-2px);
             box-shadow: 0 9px 24px rgba(35, 55, 65, 0.11);
         }
-        .recent-work-card.physis { --accent: #2e728c; }
-        .recent-work-card.robota { --accent: #237a53; }
-        .recent-work-card.robota-rsi {
-            --accent: #237a53;
-            grid-column: 1 / -1;
-            border-left: 3px solid var(--accent);
-        }
-        .recent-work-card.robota-rsi .recent-work-body { padding: 14px 16px; }
         .recent-work-visual {
             display: block;
-            height: 100px;
+            aspect-ratio: 2 / 1;
+            flex-shrink: 0;
             overflow: hidden;
             background: #f3f7f8;
             border-bottom: 1px solid #edf0ef;
@@ -136,68 +132,77 @@
             height: 100%;
             display: block;
             object-fit: cover;
-        }
-        .recent-work-card.robota .recent-work-visual img { object-position: center top; }
-        .recent-work-card.physis .recent-work-visual img {
-            object-fit: contain;
-            box-sizing: border-box;
-            padding: 4px;
+            object-position: center top;
         }
         .recent-work-body {
-            display: grid;
-            grid-template-columns: max-content minmax(0, 1fr);
-            column-gap: 9px;
-            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 16px;
         }
-        .recent-work-label,
-        .recent-work-title,
-        .recent-work-desc { grid-column: 1 / -1; }
         .recent-work-label {
             color: var(--accent);
-            font-size: 0.62em;
-            font-weight: 800;
+            font-size: 0.65em;
+            font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
         .recent-work-title {
             display: block;
-            margin: 1px 0 4px;
+            margin: 4px 0 8px;
             color: #22313a;
-            font-size: 0.95em;
+            font-size: 1.25em;
             font-weight: 750;
-            line-height: 1.2;
+            line-height: 1.25;
         }
         .recent-work-desc {
-            margin: 0 0 7px;
+            margin: 0 0 16px;
             color: #5b646a;
-            font-size: 0.78em;
-            line-height: 1.4;
+            font-size: 0.84em;
+            line-height: 1.5;
         }
         .recent-work-highlight {
-            grid-column: 1;
-            display: inline-flex;
+            display: flex;
+            flex-wrap: wrap;
             align-items: baseline;
-            gap: 5px;
-            padding: 4px 6px;
+            gap: 4px 7px;
+            margin-top: auto;
+            padding: 8px 10px;
             border-radius: 4px;
             background: #f2f7f6;
             color: var(--accent);
         }
-        .recent-work-highlight strong { font-size: 0.9em; }
-        .recent-work-highlight span { font-size: 0.68em; line-height: 1.2; }
+        .recent-work-highlight strong { font-size: 0.95em; white-space: nowrap; }
+        .recent-work-highlight span { font-size: 0.73em; line-height: 1.4; }
         .recent-work-links {
-            grid-column: 2;
-            align-self: center;
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 9px;
+            align-items: center;
+            gap: 8px 12px;
+            margin-top: 14px;
         }
         .recent-work-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
             color: var(--accent);
-            font-size: 0.68em;
-            font-weight: 750;
-            text-transform: uppercase;
+            font-size: 0.76em;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+        .recent-work-links .recent-work-demo {
+            padding: 0 11px;
+            border-radius: 5px;
+            background: var(--accent);
+            color: #fff;
+        }
+        .recent-work-links .recent-work-demo:hover {
+            background: #195e3f;
+            text-decoration: none;
+        }
+        .recent-work-card a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
         }
 
         /* News List */
@@ -266,7 +271,11 @@
         .service-list { list-style: disc; padding-left: 20px; color: #555; }
         .service-list li { margin-bottom: 5px; }
 
-        /* Mobile */
+        /* Responsive layout */
+        @media (min-width: 851px) and (max-width: 1100px) {
+            .recent-work-grid { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 850px) {
             .container { flex-direction: column; }
             aside { width: auto; border-right: none; border-bottom: 1px solid #eee; padding: 30px; }
@@ -277,12 +286,6 @@
 
         @media (max-width: 620px) {
             .recent-work-grid { grid-template-columns: 1fr; }
-            .recent-work-visual { height: 120px; }
-            .robota-rsi .recent-work-links {
-                grid-column: 1 / -1;
-                justify-content: flex-start;
-                margin-top: 8px;
-            }
             .news-list li { padding-left: 0; }
             .news-date {
                 position: static;
@@ -412,18 +415,21 @@
         <h2 class="section-header">Recent Work</h2>
         <div class="recent-work-grid">
             <article class="recent-work-card robota-rsi">
+                <a class="recent-work-visual" href="https://robota-ai.github.io/robota-rsi/">
+                    <img src="images/robota-rsi.png" alt="Two robot arms arranging green tiles into the NVIDIA logo" width="960" height="480" loading="lazy">
+                </a>
                 <div class="recent-work-body">
-                    <span class="recent-work-label">NVIDIA Research · Physical RSI</span>
+                    <span class="recent-work-label">Physical RSI</span>
                     <a class="recent-work-title" href="https://robota-ai.github.io/robota-rsi/">Robota-RSI</a>
                     <p class="recent-work-desc">
-                        Uses execution feedback to iteratively improve the instructions and tools robot-use agents rely on,
-                        while keeping model weights fixed.
+                        Self-improving instructions and tools for robot-use agents,
+                        learned from execution feedback with fixed model weights.
                     </p>
                     <div class="recent-work-highlight">
                         <strong>9.1% → 49.4%</strong><span>RoboDojo success</span>
                     </div>
                     <div class="recent-work-links">
-                        <a href="https://robota-ai.github.io/robota-rsi/tools.html#terminal">Try the demo</a>
+                        <a class="recent-work-demo" href="https://robota-ai.github.io/robota-rsi/tools.html#terminal">Try the demo</a>
                         <a href="https://robota-ai.github.io/robota-rsi/">Project</a>
                         <a href="https://robota-ai.github.io/robota-rsi/blog.html">Blog</a>
                         <a href="https://arxiv.org/abs/2612.13193">Paper</a>
@@ -431,7 +437,7 @@
                 </div>
             </article>
 
-            <article class="recent-work-card robota">
+            <article class="recent-work-card">
                 <a class="recent-work-visual" href="https://robota-ai.github.io/robota-embed/">
                     <img src="images/robota-embed.jpg" alt="Robota-Embed for Physical Agents" loading="lazy">
                 </a>
@@ -447,27 +453,6 @@
                     <div class="recent-work-links">
                         <a href="https://robota-ai.github.io/robota-embed/">Project</a>
                         <a href="https://arxiv.org/pdf/2610.19495">Paper</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="recent-work-card physis">
-                <a class="recent-work-visual" href="https://physis-intelligence.github.io/physis-lang-web/">
-                    <img src="images/physis-lang.png" alt="Physis-Lang self-evolving physical language framework" loading="lazy">
-                </a>
-                <div class="recent-work-body">
-                    <span class="recent-work-label">Physical RSI</span>
-                    <a class="recent-work-title" href="https://physis-intelligence.github.io/physis-lang-web/">Physis-Lang</a>
-                    <p class="recent-work-desc">
-                        Self-evolving physical language for video world model curation, training, and generation.
-                    </p>
-                    <div class="recent-work-highlight">
-                        <strong>#1 &amp; #2</strong><span>Physics-IQ</span>
-                    </div>
-                    <div class="recent-work-links">
-                        <a href="https://physis-intelligence.github.io/physis-lang-web/">Project</a>
-                        <a href="https://arxiv.org/pdf/2609.40358">Paper</a>
-                        <a href="https://github.com/Physis-Intelligence/Physis-Lang">Code</a>
                     </div>
                 </div>
             </article>
